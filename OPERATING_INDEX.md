@@ -9,6 +9,10 @@ before writing a single line of code.
 
 ---
 
+## V2 migration — slice 1 (2026-12-29)
+
+See [V2 North Star](docs/V2_NORTH_STAR.md). V1 hardening status below is retained as a historical baseline; V2 research module is offline and awaiting CI.
+
 ## 1. Required reading order
 
 1. [`README.md`](README.md) — what MarketMind is and why it exists

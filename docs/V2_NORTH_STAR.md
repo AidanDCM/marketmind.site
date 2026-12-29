@@ -1,0 +1,67 @@
+# MarketMind V2 / Universal Commerce Engine
+
+Status: first migration slice, 2026-12-29. V1 baseline: a3dd89454220d8947df59f96a168ac8c59872b87.
+The $2,000/month operating-profit objective is aspirational, not a forecast.
+
+## Scope and boundaries
+
+A standalone, low-cost, cloud-capable research and simulation platform, with an optional
+read-only UDB diagnostics integration. Compare legitimate products and business models
+using authorized observations, exact product identity, delivered prices, verified delivery
+evidence and conservative economics. Prefer real customer value over deceptive urgency,
+spam, fake discounts, or automatic undercutting. No live execution, account creation,
+customer contact, payment, ordering, credentials or purchases in V2 research mode.
+Any later live workflow needs separate eligibility, adult oversight where applicable,
+platform compliance and explicit review. Existing V1 approval invariants remain unchanged.
+
+## Migration decisions
+
+- Preserve V1 FastAPI, React, data migrations, approval gate, experiment rules, CI and
+  regression history. Do not rename or remove routes until dependency and compatibility
+  tests establish a replacement.
+- Replace the stale static-only description with the actual architecture/status.
+- Adapt MarketMind scoring and financial patterns, not duplicate an entire operator.
+  Research V2 integer-minor-unit economics is isolated until a reconciliation test
+  proves parity with V1 where the input definitions agree.
+- Parts & Pieces evidence source guard inspires freshness checks. Use explicit policy
+  validation rather than an empty gate approving by default. Ledger corruption needs
+  separate remediation; don't silently discard records. No new cross-repo dependency.
+- Revenue-Watch monitoring/incident records are candidates for a later independently
+  tested integration. Collectors adapter stubs are not functioning data integrations.
+- UDB is not the commerce runtime. No credentials or customer records exposed to it.
+
+## Slice 1: offline research core
+
+Implemented: identity contract, observation provenance and timestamps, delivered-price
+comparison, conservative integer money math, per-offer contribution and configurable
+margin floors, supplier review signal, hypothetical monthly result, synthetic demo.
+Not implemented: verified data acquisition, independently authenticated source evidence,
+tax/duty and multi-currency rules, actual product identity resolution, demand models,
+database, scheduling, UI, support or marketplace adapters. A source string and review
+flag are fixture inputs, not proof of verification. Fees are a simplified percentage
+of delivered price plus a fixed fee; callers must not infer actual marketplace rules.
+
+## Next independently testable slices
+
+1. Verify the baseline and reconcile V1/V2 calculations, repair discrepancies.
+2. Normalize authorized historical datasets and persist evidence with conflict handling.
+3. Add exact product matching and measured match-quality metrics, reject uncertain joins.
+4. Extend model to shipping uncertainty, fee schedules, returns and cash-flow scenarios.
+5. Add historical replay and holdout tests; quantify error and report unknowns.
+6. Add read-only dashboard and monitoring with fixture data; test backup/recovery.
+7. Add sandbox-only lifecycle and support simulations with idempotency and escalation.
+8. Complete operational audit before considering any real commercial pilot.
+
+## Acceptance
+
+Slice 1: no network or credentials, synthetic fixtures reproducible, loss/stale data/
+wrong identity/supplier review tests, no actions emitted beyond review/simulation.
+Full lint, pytest, and CI must pass before merge. Preserve V1 and test count guards.
+Later: reproducible integrated replay, measured data quality and risk/error handling;
+profit claims require actual authorized commercial records, never simulation alone.
+
+## Removal policy
+
+Remove outdated claims now; archive redundant code only after an inventory of imports,
+routes, migrations, UI references and tests, with rollback and regression proof.
+No files deleted in slice 1. Full atomic audit remains pending before release.

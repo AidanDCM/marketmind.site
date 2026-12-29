@@ -1,4 +1,4 @@
-# MarketMind Autopilot
+# MarketMind — V2 migration (Universal Commerce Engine)
 
 MarketMind Autopilot is a human-in-the-loop commerce operator system. Its job is to research niches, find product opportunities, calculate unit economics, generate store and offer specs, prepare Codex build tasks, monitor P&L, and recommend safe actions for approval.
 
@@ -6,7 +6,7 @@ This repository is the public/startup-facing home for the MarketMind idea. It sh
 
 ## Current purpose
 
-The current site is a lightweight static landing page. The repo has now been upgraded with the planning documents needed to turn MarketMind from a landing page into a build-ready autonomous commerce operator.
+The repository contains the V1 backend, desktop interface and regression suite. V2 begins as a separate offline offer-research and simulation module; the existing runtime is preserved. See [V2 North Star](docs/V2_NORTH_STAR.md). Run the synthetic demo with `python -m marketmind.v2_research`. This is not a live commerce deployment.
 
 ## Product north star
 
@@ -85,4 +85,4 @@ This can be deployed through GitHub Pages, Netlify, Cloudflare Pages, or any sta
 
 ## Status
 
-Planning and public positioning are now upgraded. The next real engineering step is to build the commerce math engine as the first independently testable slice.
+Planning and public positioning are now upgraded. The V1 math engine exists. The next V2 step is to verify the research core and reconcile V1/V2 economics before integration.

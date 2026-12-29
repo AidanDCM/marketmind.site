@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 — V2 slice 1: offline commerce research
+
+- Add exact-comparable and evidence-freshness contracts, integer unit economics, configurable profit floors and synthetic simulation.
+- Add regression cases and V2 migration North Star; retain V1 interfaces and tests.
+- Verification pending; no live integrations or deployment.
+
 ---
 
 ## 2026-06-25 — Phase B pass 41: Deploy/CI hardening (rotation 6)
