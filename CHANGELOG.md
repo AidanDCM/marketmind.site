@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — V2 slice 2: offline evidence store
+
+- Add strict canonical CSV, transactional duplicate/conflict handling, UTC evidence history and as-of exact comparison.
+- Add persistence and research-integration tests. Previous CI passed 1022 pytest; new CI pending.
+
 ## 2026-12-29 — V2 baseline reconciliation
 
 - Repair expired rolling-window fixtures without changing endpoint behavior; add boundary regression.

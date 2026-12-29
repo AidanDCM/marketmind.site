@@ -1,6 +1,6 @@
 # MarketMind V2 / Universal Commerce Engine
 
-Status: first migration slice, 2026-12-29. V1 baseline: a3dd89454220d8947df59f96a168ac8c59872b87.
+Status: second migration slice, 2026-12-29. V1 baseline: a3dd89454220d8947df59f96a168ac8c59872b87.
 The $2,000/month operating-profit objective is aspirational, not a forecast.
 
 ## Scope and boundaries
@@ -40,6 +40,12 @@ tax/duty and multi-currency rules, actual product identity resolution, demand mo
 database, scheduling, UI, support or marketplace adapters. A source string and review
 flag are fixture inputs, not proof of verification. Fees are a simplified percentage
 of delivered price plus a fixed fee; callers must not infer actual marketplace rules.
+
+## Slice 2: offline evidence store
+
+See [V2 evidence store](V2_EVIDENCE.md). Dedicated SQLite observation persistence,
+strict CSV ingestion, atomic conflict handling and time-bounded exact matching are
+implemented. Previous baseline CI passed 1022 tests; slice 2 CI is pending.
 
 ## Next independently testable slices
 

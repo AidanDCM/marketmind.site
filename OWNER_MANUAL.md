@@ -12,6 +12,8 @@
 
 Run `python -m marketmind.v2_research` from the repo root for a synthetic offline example. No credentials, API calls or live actions are used. Focused test: `python -m pytest -q tests/test_v2_research.py`. Existing V1 run/deploy instructions below remain unchanged. See [V2 North Star](docs/V2_NORTH_STAR.md).
 
+For the isolated V2 SQLite evidence store and canonical offline CSV format, see [V2 evidence store](docs/V2_EVIDENCE.md). No V1 database migration is required.
+
 ## 1. What this project does
 
 MarketMind Autopilot is a human-in-the-loop commerce operating system. It handles the
