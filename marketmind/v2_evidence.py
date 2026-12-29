@@ -210,6 +210,34 @@ class EvidenceStore:
             for source, listing, ts, price, ship, days, dataset in rows
         )
 
+    def snapshot_records(self, *, limit: int = 100_000) -> tuple[Evidence, ...]:
+        """Capture one consistent ordered read, rejecting oversize input."""
+        if type(limit) is not int or not 1 <= limit <= 100_000:
+            raise ValueError("invalid snapshot row limit")
+        with closing(sqlite3.connect(self.path)) as db:
+            rows = db.execute(
+                """SELECT source, listing_id, observed_at, destination, currency,
+                          product_id, variant, condition, item_price, buyer_shipping,
+                          delivery_days, dataset
+                   FROM evidence ORDER BY source, listing_id, observed_at,
+                          destination, currency LIMIT ?""",
+                (limit + 1,),
+            ).fetchall()
+        if len(rows) > limit:
+            raise ValueError("snapshot row limit exceeded")
+        return tuple(
+            Evidence(
+                Observation(
+                    source, datetime.fromisoformat(ts),
+                    Comparable(product, variant, condition, destination, currency),
+                    price, shipping, days,
+                ),
+                listing, dataset,
+            )
+            for (source, listing, ts, destination, currency, product, variant,
+                 condition, price, shipping, days, dataset) in rows
+        )
+
     def count(self) -> int:
         with closing(sqlite3.connect(self.path)) as db:
             return int(db.execute("SELECT COUNT(*) FROM evidence").fetchone()[0])

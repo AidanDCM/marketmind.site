@@ -9,10 +9,11 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 from itertools import pairwise
+from typing import Protocol
 
-from .v2_evidence import EvidenceStore
+from .v2_evidence import Evidence
 from .v2_matching import ProductIdentity
-from .v2_research import Observation, Review, evaluate
+from .v2_research import Comparable, Observation, Review, evaluate
 from .v2_scenarios import Scenario, ScenarioResult, simulate
 
 
@@ -67,8 +68,14 @@ class ReplayReport:
         return sum(entry.partition == "holdout" for entry in self.entries)
 
 
+class EvidenceReader(Protocol):
+    def current(
+        self, identity: Comparable, *, as_of: datetime, max_age: timedelta,
+    ) -> tuple[Evidence, ...]: ...
+
+
 def replay(
-    store: EvidenceStore,
+    store: EvidenceReader,
     points: tuple[ReplayPoint, ...],
     *,
     max_age: timedelta,

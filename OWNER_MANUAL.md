@@ -22,6 +22,8 @@ For point-in-time offline research and scenario reconciliation, see [V2 replay](
 
 For historical order-count coverage and missingness, see [V2 demand evidence](docs/V2_DEMAND.md). No future sales forecast.
 
+For frozen evidence and integrated descriptive demand reports, see [V2 snapshots](docs/V2_SNAPSHOT.md). Retain original data and scenario inputs for reproducibility.
+
 ## 1. What this project does
 
 MarketMind Autopilot is a human-in-the-loop commerce operating system. It handles the

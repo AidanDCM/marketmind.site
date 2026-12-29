@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 — V2 slice 7: frozen research reports
+
+- Add bounded evidence snapshots, content digests and as-of replay parity.
+- Combine descriptive demand with hypothetical financial replay without projecting sales.
+- Prior CI passed 1100 pytest; new CI pending.
+
 ## 2026-12-29 — V2 slice 6: descriptive demand evidence
 
 - Repair replay Ruff B905 using pairwise; prior pytest skipped.

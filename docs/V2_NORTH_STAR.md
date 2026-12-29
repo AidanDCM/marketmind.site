@@ -1,6 +1,6 @@
 # MarketMind V2 / Universal Commerce Engine
 
-Status: sixth migration slice, 2026-12-29. V1 baseline: a3dd89454220d8947df59f96a168ac8c59872b87.
+Status: seventh migration slice, 2026-12-29. V1 baseline: a3dd89454220d8947df59f96a168ac8c59872b87.
 The $2,000/month operating-profit objective is aspirational, not a forecast.
 
 ## Scope and boundaries
@@ -65,14 +65,20 @@ Slice 4 CI passed 1076 pytest, lint, frontend and API smoke checks.
 
 See [V2 replay](V2_REPLAY.md). As-of evidence, exact identity, scenario reconciliation
 and chronological holdout labels are connected; first CI failed lint B905, repaired using
-pairwise; repeat CI pending. No demand forecast,
+pairwise; repair verified in CI 52565834512. No demand forecast,
 immutable dataset versioning or independently verified availability timestamps yet.
 
 ## Slice 6: descriptive demand evidence
 
 See [V2 demand evidence](V2_DEMAND.md). Source-scoped observed order summaries,
 coverage, missingness, conflict and availability checks. No demand forecast or real
-market accuracy claims. New CI pending.
+market accuracy claims. Slice 6 CI passed 1100 pytest.
+
+## Slice 7: frozen research reports
+
+See [V2 snapshots](V2_SNAPSHOT.md). In-memory content-hashed evidence and descriptive
+demand integrated with replay. Persistent archives and complete run manifests remain
+outstanding. CI pending.
 
 ## Next independently testable slices
 
