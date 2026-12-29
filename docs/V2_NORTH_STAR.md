@@ -1,6 +1,6 @@
 # MarketMind V2 / Universal Commerce Engine
 
-Status: third migration slice, 2026-12-29. V1 baseline: a3dd89454220d8947df59f96a168ac8c59872b87.
+Status: fourth migration slice, 2026-12-29. V1 baseline: a3dd89454220d8947df59f96a168ac8c59872b87.
 The $2,000/month operating-profit objective is aspirational, not a forecast.
 
 ## Scope and boundaries
@@ -51,7 +51,15 @@ implemented. Slice 2 CI passed 1038 pytest tests, lint, frontend and API smoke c
 
 See [V2 matching](V2_MATCHING.md). GTIN checksums, exact attributes, abstention and
 labeled match-quality metrics are implemented for supplied offline identities. Real-market
-accuracy and identity time-versioning are unverified. Slice 3 CI pending.
+accuracy and identity time-versioning are unverified. Slice 3 CI passed 1059 pytest,
+lint, frontend and API smoke checks.
+
+## Slice 4: offline financial stress scenarios
+
+See [V2 scenarios](V2_SCENARIOS.md). Deterministic return-loss, cost, volume and
+cash timing scenarios are implemented. Inputs are assumptions, not forecasts;
+actual fee schedules, shipping data and demand validation remain outstanding.
+Slice 4 CI pending.
 
 ## Next independently testable slices
 

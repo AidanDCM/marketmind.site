@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — V2 slice 4: financial stress scenarios
+
+- Add deterministic scenario economics, return-reserve double-count guard, downside range and cash timing.
+- Add loss, rounding, zero-volume and reconciliation regression tests. Prior CI passed 1059 pytest; new CI pending.
+
 ## 2026-12-29 — V2 slice 3: conservative product matching
 
 - Add GTIN normalization, exact identity checks, conflict abstention and labeled match metrics.
