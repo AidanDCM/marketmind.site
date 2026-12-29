@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 — V2 slice 6: descriptive demand evidence
+
+- Repair replay Ruff B905 using pairwise; prior pytest skipped.
+- Add source-scoped historical demand summaries, coverage and missingness negative controls.
+- Repeat CI pending.
+
 ## 2026-12-29 — V2 slice 5: historical research replay
 
 - Integrate exact identity, time-bounded evidence, comparison and scenario results with chronological partitions.

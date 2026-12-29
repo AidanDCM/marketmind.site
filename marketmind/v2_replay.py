@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
+from itertools import pairwise
 
 from .v2_evidence import EvidenceStore
 from .v2_matching import ProductIdentity
@@ -97,7 +98,7 @@ def replay(
             raise ValueError(f"{name} must be a nonnegative integer")
     if minimum_margin_bps > 10000 or monthly_target > 10**12:
         raise ValueError("replay policy exceeds research bounds")
-    if any(left.as_of >= right.as_of for left, right in zip(points, points[1:])):
+    if any(left.as_of >= right.as_of for left, right in pairwise(points)):
         raise ValueError("replay clocks must be strictly increasing")
 
     entries = []

@@ -20,6 +20,8 @@ For hypothetical cost/return/volume stress tests and cash timing, see [V2 scenar
 
 For point-in-time offline research and scenario reconciliation, see [V2 replay](docs/V2_REPLAY.md). Use a frozen dataset; no live actions or demand forecasts.
 
+For historical order-count coverage and missingness, see [V2 demand evidence](docs/V2_DEMAND.md). No future sales forecast.
+
 ## 1. What this project does
 
 MarketMind Autopilot is a human-in-the-loop commerce operating system. It handles the
