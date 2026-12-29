@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — V2 slice 5: historical research replay
+
+- Integrate exact identity, time-bounded evidence, comparison and scenario results with chronological partitions.
+- Add future-input, missing-evidence and reproducibility controls. Prior CI passed 1076 pytest; new CI pending.
+
 ## 2026-12-29 — V2 slice 4: financial stress scenarios
 
 - Add deterministic scenario economics, return-reserve double-count guard, downside range and cash timing.

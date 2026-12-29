@@ -18,6 +18,8 @@ For conservative identity resolution and labeled match quality, see [V2 matching
 
 For hypothetical cost/return/volume stress tests and cash timing, see [V2 scenarios](docs/V2_SCENARIOS.md). No real financial forecasts or transactions are generated.
 
+For point-in-time offline research and scenario reconciliation, see [V2 replay](docs/V2_REPLAY.md). Use a frozen dataset; no live actions or demand forecasts.
+
 ## 1. What this project does
 
 MarketMind Autopilot is a human-in-the-loop commerce operating system. It handles the
