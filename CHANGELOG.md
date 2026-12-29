@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 — V2 baseline reconciliation
+
+- Repair expired rolling-window fixtures without changing endpoint behavior; add boundary regression.
+- Add V1/V2 cent-exact contribution parity tests and correct the P&L example.
+- Prior CI: 1010 passed, 4 date-fixture failures; replacement run pending.
+
 ## 2026-12-29 — V2 slice 1: offline commerce research
 
 - Add exact-comparable and evidence-freshness contracts, integer unit economics, configurable profit floors and synthetic simulation.

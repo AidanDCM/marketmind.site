@@ -11,7 +11,7 @@ before writing a single line of code.
 
 ## V2 migration — slice 1 (2026-12-29)
 
-See [V2 North Star](docs/V2_NORTH_STAR.md). V1 hardening status below is retained as a historical baseline; V2 research module is offline and awaiting CI.
+See [V2 North Star](docs/V2_NORTH_STAR.md). V1 hardening status below is retained as a historical baseline; V2 research module is offline. Baseline repair and V1/V2 economics reconciliation tests added; repeat CI pending. See [date-fixture issue](docs/issues/0003-snapshot-trend-date-fixtures.md).
 
 ## 1. Required reading order
 
