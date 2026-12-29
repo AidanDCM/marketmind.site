@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — V2 slice 3: conservative product matching
+
+- Add GTIN normalization, exact identity checks, conflict abstention and labeled match metrics.
+- Test canonical key integration with evidence storage. Prior CI passed 1038 pytest; new CI pending.
+
 ## 2026-12-29 — V2 slice 2: offline evidence store
 
 - Add strict canonical CSV, transactional duplicate/conflict handling, UTC evidence history and as-of exact comparison.
