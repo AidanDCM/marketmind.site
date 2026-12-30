@@ -115,3 +115,12 @@ def test_replay_does_not_modify_evidence(store):
     count = store.count()
     run(store)
     assert store.count() == count
+
+
+def test_replay_does_not_simulate_dominated_profitable_offer(store):
+    candidate = replace(CANDIDATE, item_price=30000, delivery_days=20)
+    entry = run(store, (replace(POINT, candidate=candidate),)).entries[0]
+    assert entry.review.contribution > 0
+    assert "dominated_by_exact_comparable" in entry.reasons
+    assert entry.status == "review_required"
+    assert entry.scenario is None

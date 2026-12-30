@@ -1,6 +1,6 @@
 # MarketMind V2 / Universal Commerce Engine
 
-Status: seventh migration slice, 2026-12-29. V1 baseline: a3dd89454220d8947df59f96a168ac8c59872b87.
+Status: eighth migration slice, 2026-12-30. V1 baseline: a3dd89454220d8947df59f96a168ac8c59872b87.
 The $2,000/month operating-profit objective is aspirational, not a forecast.
 
 ## Scope and boundaries
@@ -78,7 +78,13 @@ market accuracy claims. Slice 6 CI passed 1100 pytest.
 
 See [V2 snapshots](V2_SNAPSHOT.md). In-memory content-hashed evidence and descriptive
 demand integrated with replay. Persistent archives and complete run manifests remain
-outstanding. CI pending.
+outstanding. Slice 7 CI passed 1108 pytest (run 52566583636).
+
+## Slice 8: competitive evaluation gate
+
+Offline review now blocks price/delivery dominance by an exact, current rival and
+abstains when delivery evidence is incomplete. Ties and tradeoffs are not proof of
+commercial viability. See [independent review register](V2_REVIEW.md). CI pending.
 
 ## Next independently testable slices
 

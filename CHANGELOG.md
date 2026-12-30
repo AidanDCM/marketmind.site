@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 — V2 slice 8: competitive evaluation gate
+
+- Block dominated exact offers and abstain on unknown delivery; add regression and replay tests.
+- Record independent review priorities and remaining evidence gaps.
+- Prior CI passed 1108 pytest; new CI pending.
+
 ## 2026-12-29 — V2 slice 7: frozen research reports
 
 - Add bounded evidence snapshots, content digests and as-of replay parity.

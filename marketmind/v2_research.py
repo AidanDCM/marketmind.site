@@ -157,6 +157,21 @@ def evaluate(
             for item in matches
             if item.delivery_days is not None
         )
+    # A known strictly better comparable on one axis and no worse on the other
+    # defeats the candidate on the measured dimensions. Unknown delivery abstains.
+    if matches:
+        if candidate.delivery_days is None or any(
+            item.delivery_days is None for item in matches
+        ):
+            reasons.append("incomplete_delivery_evidence")
+        if candidate.delivery_days is not None and any(
+            item.delivery_days is not None
+            and item.delivered_price <= revenue
+            and item.delivery_days <= candidate.delivery_days
+            and (item.delivered_price < revenue or item.delivery_days < candidate.delivery_days)
+            for item in matches
+        ):
+            reasons.append("dominated_by_exact_comparable")
     return Review(
         "review_required" if reasons else "eligible_for_simulation",
         tuple(reasons), profit, len(matches), savings, faster,

@@ -73,6 +73,8 @@ def test_own_source_does_not_count_as_competitor():
 def test_missing_delivery_estimate_is_unknown():
     result = review(competitors=(replace(COMPETITOR, delivery_days=None),))
     assert result.faster_than_all_known is None
+    assert result.status == "review_required"
+    assert "incomplete_delivery_evidence" in result.reasons
 
 
 def test_low_price_does_not_override_profit_floor():
@@ -105,3 +107,38 @@ def test_invalid_money_rejected(bad):
 def test_naive_timestamps_are_rejected():
     with pytest.raises(ValueError):
         replace(CANDIDATE, observed_at=NOW.replace(tzinfo=None))
+
+
+def test_profitable_but_ten_times_costlier_and_slower_offer_is_blocked():
+    candidate = replace(CANDIDATE, item_price=30000, delivery_days=20)
+    rival = replace(COMPETITOR, item_price=3000, buyer_shipping=0, delivery_days=2)
+    result = review(candidate, (rival,))
+    assert result.contribution > 0
+    assert result.status == "review_required"
+    assert "dominated_by_exact_comparable" in result.reasons
+
+
+@pytest.mark.parametrize("price,days", [(3200, 2), (3100, 3)])
+def test_equal_on_one_dimension_and_worse_on_other_blocks(price, days):
+    rival = replace(COMPETITOR, item_price=price, buyer_shipping=0, delivery_days=days)
+    assert "dominated_by_exact_comparable" in review(competitors=(rival,)).reasons
+
+
+@pytest.mark.parametrize("price,days", [(3000, 5), (3500, 2), (3200, 3)])
+def test_tradeoffs_and_exact_ties_are_not_dominated(price, days):
+    rival = replace(COMPETITOR, item_price=price, buyer_shipping=0, delivery_days=days)
+    assert review(competitors=(rival,)).status == "eligible_for_simulation"
+
+
+def test_missing_candidate_delivery_blocks():
+    result = review(candidate=replace(CANDIDATE, delivery_days=None))
+    assert "incomplete_delivery_evidence" in result.reasons
+    assert result.status == "review_required"
+
+
+def test_known_dominance_still_blocks_with_unknown_rival():
+    rival = replace(COMPETITOR, item_price=1000, buyer_shipping=0, delivery_days=1)
+    unknown = replace(COMPETITOR, source="unknown", delivery_days=None)
+    result = review(competitors=(rival, unknown))
+    assert "dominated_by_exact_comparable" in result.reasons
+    assert "incomplete_delivery_evidence" in result.reasons

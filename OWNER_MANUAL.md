@@ -24,6 +24,8 @@ For historical order-count coverage and missingness, see [V2 demand evidence](do
 
 For frozen evidence and integrated descriptive demand reports, see [V2 snapshots](docs/V2_SNAPSHOT.md). Retain original data and scenario inputs for reproducibility.
 
+V2 competitive review now blocks dominated price/delivery offers and incomplete delivery evidence. Eligibility means simulation only, not commercial validation. See [review register](docs/V2_REVIEW.md).
+
 ## 1. What this project does
 
 MarketMind Autopilot is a human-in-the-loop commerce operating system. It handles the
