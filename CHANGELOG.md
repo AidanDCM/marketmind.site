@@ -1,5 +1,55 @@
 # Changelog
 
+## 2026-12-30 — V2 slice 8: competitive evaluation gate
+
+- Block dominated exact offers and abstain on unknown delivery; add regression and replay tests.
+- Record independent review priorities and remaining evidence gaps.
+- Prior CI passed 1108 pytest; new CI pending.
+
+## 2026-12-29 — V2 slice 7: frozen research reports
+
+- Add bounded evidence snapshots, content digests and as-of replay parity.
+- Combine descriptive demand with hypothetical financial replay without projecting sales.
+- Prior CI passed 1100 pytest; new CI pending.
+
+## 2026-12-29 — V2 slice 6: descriptive demand evidence
+
+- Repair replay Ruff B905 using pairwise; prior pytest skipped.
+- Add source-scoped historical demand summaries, coverage and missingness negative controls.
+- Repeat CI pending.
+
+## 2026-12-29 — V2 slice 5: historical research replay
+
+- Integrate exact identity, time-bounded evidence, comparison and scenario results with chronological partitions.
+- Add future-input, missing-evidence and reproducibility controls. Prior CI passed 1076 pytest; new CI pending.
+
+## 2026-12-29 — V2 slice 4: financial stress scenarios
+
+- Add deterministic scenario economics, return-reserve double-count guard, downside range and cash timing.
+- Add loss, rounding, zero-volume and reconciliation regression tests. Prior CI passed 1059 pytest; new CI pending.
+
+## 2026-12-29 — V2 slice 3: conservative product matching
+
+- Add GTIN normalization, exact identity checks, conflict abstention and labeled match metrics.
+- Test canonical key integration with evidence storage. Prior CI passed 1038 pytest; new CI pending.
+
+## 2026-12-29 — V2 slice 2: offline evidence store
+
+- Add strict canonical CSV, transactional duplicate/conflict handling, UTC evidence history and as-of exact comparison.
+- Add persistence and research-integration tests. Previous CI passed 1022 pytest; new CI pending.
+
+## 2026-12-29 — V2 baseline reconciliation
+
+- Repair expired rolling-window fixtures without changing endpoint behavior; add boundary regression.
+- Add V1/V2 cent-exact contribution parity tests and correct the P&L example.
+- Prior CI: 1010 passed, 4 date-fixture failures; replacement run pending.
+
+## 2026-12-29 — V2 slice 1: offline commerce research
+
+- Add exact-comparable and evidence-freshness contracts, integer unit economics, configurable profit floors and synthetic simulation.
+- Add regression cases and V2 migration North Star; retain V1 interfaces and tests.
+- Verification pending; no live integrations or deployment.
+
 ---
 
 ## 2026-06-25 — Phase B pass 41: Deploy/CI hardening (rotation 6)

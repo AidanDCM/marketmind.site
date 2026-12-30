@@ -9,6 +9,10 @@ before writing a single line of code.
 
 ---
 
+## V2 migration — slice 8 (2026-12-30)
+
+See [V2 North Star](docs/V2_NORTH_STAR.md). V1 hardening status below is retained as a historical baseline; V2 research module is offline. Baseline repair and V1/V2 economics reconciliation passed CI (1022 pytest). [Evidence store](docs/V2_EVIDENCE.md) passed CI (1038 pytest). [Product matching](docs/V2_MATCHING.md) passed CI (1059 pytest). [Financial scenarios](docs/V2_SCENARIOS.md) passed CI (1076 pytest). [Historical replay](docs/V2_REPLAY.md) lint repair committed; [demand evidence](docs/V2_DEMAND.md) passed CI (1100 pytest); [frozen research reports](docs/V2_SNAPSHOT.md) passed CI (1108 pytest); competitive evaluation gate added; new CI pending. See [independent review register](docs/V2_REVIEW.md). See [date-fixture issue](docs/issues/0003-snapshot-trend-date-fixtures.md).
+
 ## 1. Required reading order
 
 1. [`README.md`](README.md) — what MarketMind is and why it exists

@@ -74,11 +74,11 @@ gross_profit_before_ads - CAC
 
 ```json
 {
-  "gross_profit_before_ads": 26.0,
-  "break_even_cac": 26.0,
-  "safe_cac_low": 13.0,
-  "safe_cac_high": 18.2,
-  "estimated_contribution_profit": 12.0,
+  "gross_profit_before_ads": 25.5,
+  "break_even_cac": 25.5,
+  "safe_cac_low": 12.75,
+  "safe_cac_high": 17.85,
+  "estimated_contribution_profit": 11.5,
   "margin_status": "healthy",
   "recommended_action": "test",
   "risks": []

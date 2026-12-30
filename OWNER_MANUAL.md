@@ -8,6 +8,24 @@
 
 ---
 
+## V2 research preview
+
+Run `python -m marketmind.v2_research` from the repo root for a synthetic offline example. No credentials, API calls or live actions are used. Focused test: `python -m pytest -q tests/test_v2_research.py`. Existing V1 run/deploy instructions below remain unchanged. See [V2 North Star](docs/V2_NORTH_STAR.md).
+
+For the isolated V2 SQLite evidence store and canonical offline CSV format, see [V2 evidence store](docs/V2_EVIDENCE.md). No V1 database migration is required.
+
+For conservative identity resolution and labeled match quality, see [V2 matching](docs/V2_MATCHING.md). This is offline only and does not authenticate suppliers or source data.
+
+For hypothetical cost/return/volume stress tests and cash timing, see [V2 scenarios](docs/V2_SCENARIOS.md). No real financial forecasts or transactions are generated.
+
+For point-in-time offline research and scenario reconciliation, see [V2 replay](docs/V2_REPLAY.md). Use a frozen dataset; no live actions or demand forecasts.
+
+For historical order-count coverage and missingness, see [V2 demand evidence](docs/V2_DEMAND.md). No future sales forecast.
+
+For frozen evidence and integrated descriptive demand reports, see [V2 snapshots](docs/V2_SNAPSHOT.md). Retain original data and scenario inputs for reproducibility.
+
+V2 competitive review now blocks dominated price/delivery offers and incomplete delivery evidence. Eligibility means simulation only, not commercial validation. See [review register](docs/V2_REVIEW.md).
+
 ## 1. What this project does
 
 MarketMind Autopilot is a human-in-the-loop commerce operating system. It handles the

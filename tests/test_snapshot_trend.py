@@ -27,7 +27,7 @@ def client(test_engine):
 
 def _post_snap(client, experiment_id: str, date: str, orders: int = 5,
                ad_spend: float = 50.0, revenue: float = 200.0) -> None:
-    client.post("/snapshots", json={
+    resp = client.post("/snapshots", json={
         "experiment_id": experiment_id,
         "product_name": "Test Product",
         "break_even_cac": 20.0,
@@ -37,6 +37,7 @@ def _post_snap(client, experiment_id: str, date: str, orders: int = 5,
         "total_ad_spend": ad_spend,
         "total_revenue": revenue,
     })
+    assert resp.status_code == 200
 
 
 def test_trend_empty_for_unknown_experiment(client):
@@ -45,10 +46,14 @@ def test_trend_empty_for_unknown_experiment(client):
     assert resp.json() == []
 
 
+def _days_ago(days: int) -> str:
+    return (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+
+
 def test_trend_returns_snapshots_in_date_order(client):
-    _post_snap(client, "exp_trend_001", "2026-06-10", orders=3)
-    _post_snap(client, "exp_trend_001", "2026-06-12", orders=6)
-    _post_snap(client, "exp_trend_001", "2026-06-11", orders=4)
+    _post_snap(client, "exp_trend_001", _days_ago(5), orders=3)
+    _post_snap(client, "exp_trend_001", _days_ago(3), orders=6)
+    _post_snap(client, "exp_trend_001", _days_ago(4), orders=4)
 
     resp = client.get("/snapshots/trend/exp_trend_001?days=90")
     assert resp.status_code == 200
@@ -59,7 +64,7 @@ def test_trend_returns_snapshots_in_date_order(client):
 
 
 def test_trend_includes_computed_fields(client):
-    _post_snap(client, "exp_cac_001", "2026-06-14", orders=5, ad_spend=100.0)
+    _post_snap(client, "exp_cac_001", _days_ago(1), orders=5, ad_spend=100.0)
     resp = client.get("/snapshots/trend/exp_cac_001?days=90")
     rows = resp.json()
     assert len(rows) == 1
@@ -100,8 +105,8 @@ def test_trend_default_days_is_30(client):
 
 
 def test_trend_multiple_experiments_isolated(client):
-    _post_snap(client, "exp_test_a", "2026-06-14", orders=3)
-    _post_snap(client, "exp_test_b", "2026-06-14", orders=7)
+    _post_snap(client, "exp_test_a", _days_ago(1), orders=3)
+    _post_snap(client, "exp_test_b", _days_ago(1), orders=7)
 
     resp_a = client.get("/snapshots/trend/exp_test_a?days=90")
     resp_b = client.get("/snapshots/trend/exp_test_b?days=90")
@@ -113,10 +118,10 @@ def test_trend_multiple_experiments_isolated(client):
 
 
 def test_trend_snapshot_date_in_response(client):
-    _post_snap(client, "exp_date_001", "2026-06-15")
+    _post_snap(client, "exp_date_001", _days_ago(2))
     resp = client.get("/snapshots/trend/exp_date_001?days=90")
     rows = resp.json()
-    assert rows[0]["snapshot_date"] == "2026-06-15"
+    assert rows[0]["snapshot_date"] == _days_ago(2)
 
 
 def test_trend_rejects_invalid_days(client):
@@ -126,3 +131,12 @@ def test_trend_rejects_invalid_days(client):
     resp = client.get("/snapshots/trend/exp_date_001?days=91")
     assert resp.status_code == 422
     assert "at most 90" in resp.json()["detail"]
+
+
+def test_trend_includes_cutoff_and_excludes_day_before(client):
+    cutoff = _days_ago(90)
+    _post_snap(client, "exp_cutoff", cutoff, orders=4)
+    _post_snap(client, "exp_cutoff", _days_ago(91), orders=2)
+    resp = client.get("/snapshots/trend/exp_cutoff?days=90")
+    assert resp.status_code == 200
+    assert [row["snapshot_date"] for row in resp.json()] == [cutoff]
